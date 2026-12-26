@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        .todo_container{
+            width: 600px;
+            min-height: 400px;
+            background-color: aqua;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .todo_container>div{
+            display: flex;
+            gap: 10px;
+        }
+        input{
+            width: 100%;
+            padding: 6px;
+        }
+        .todo_container button{
+            background-color: black;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .todo_container ol{
+            list-style: none;
+            margin-top: 30px;
+            color: white;
+
+
+        }
+        .todo_container ol li{
+            width: 100%;
+            background-color: #27ae60;
+            margin-bottom: 15px;
+            padding: 6px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="todo_container">
+
+        <div>
+            <input type="text">
+            <button id="addButton">add</button>
+        </div>
+
+        <ol> 
+            
+        </ol>
+
+    </div>
+
+    <script>
+        const addButton = document.querySelector("#addButton");
+        const input = document.querySelector("input");
+        const listContainer = document.querySelector(".todo_container ol");
+
+        addButton.addEventListener("click", () =>{
+            
+            const value = input.value.trim();
+            if(value == ""){
+                return alert("input is empty")
+            }
+            const li = document.createElement("li");
+            
+            li.innerHTML = `${value} <i class="fa-solid fa-trash-can"></i>`
+            listContainer.append(li)
+
+            li.querySelector("i").addEventListener("click",() => {
+                li.remove()
+            })
+
+            input.value = ""
+
+        })
+
+
+    </script>
+    
+    
+</body>
+</html>
